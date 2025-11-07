@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arc Raiders Item Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #58a6ff;
+    }
+
+    .item-list {
+      max-width: 700px;
+      margin: 30px auto;
+      background: #161b22;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1f242d;
+      padding: 10px 15px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .item:hover {
+      background: #2a313d;
+    }
+
+    .item-name {
+      flex-grow: 1;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button {
+      background: #30363d;
+      color: #fff;
+      border: none;
+      width: 25px;
+      height: 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #58a6ff;
+    }
+
+    .count {
+      width: 30px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .checkmark {
+      font-size: 20px;
+      color: #3fb950;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Arc Raiders – Item Tracker</h1>
+  <div class="item-list" id="itemList"></div>
+
+  <script>
+    // Combined & deduplicated list with the highest required amount per item
+    const items = {
+      "Antiseptic": 2,
+      "ARC Alloy": 80,
+      "Battery": 30,
+      "Durable Cloth": 35,
+      "Fertilizer": 1,
+      "Great Mullein": 1,
+      "Hornet Driver": 5,
+      "Leaper Pulse Unit": 4,
+      "Power Rod": 1,
+      "Rocketeer Driver": 3,
+      "Wires": 30,
+      "Snitch Scanner": 6,
+      "Surveyor Vault": 1,
+      "Syringe": 1,
+      "Wasp Driver": 8,
+      "Water Pump": 1,
+      "Dog Collar": 1,
+      "Lemon": 5,
+      "Apricot": 17,
+      "Prickly Pear": 8,
+      "Olives": 8,
+      "Cat Bed": 1,
+      "Mushroom": 12,
+      "Very Comfortable Pillow": 3,
+      "Metal Parts": 150,
+      "Rubber Parts": 200,
+      "Rusted Tools": 3,
+      "Mechanical Components": 5,
+      "Rusted Gear": 3,
+      "Advanced Mechanical Components": 5,
+      "Sentinel Firing Core": 4,
+      "Plastic Parts": 75,
+      "Fabric": 80,
+      "Power Cable": 3,
+      "Electrical Components": 30,
+      "Industrial Battery": 3,
+      "Advanced Electrical Components": 10,
+      "Bastion Cell": 6,
+      "Chemicals": 50,
+      "Synthesized Fuel": 3,
+      "Crude Explosives": 5,
+      "Pop Trigger": 5,
+      "Laboratory Reagents": 3,
+      "Explosive Compound": 5,
+      "Cracked Bioscanner": 2,
+      "Tick Pod": 8,
+      "Rusted Shut Medical Kit": 3,
+      "Fried Motherboard": 3,
+      "ARC Powercell": 5,
+      "Toaster": 3,
+      "ARC Motion Core": 5,
+      "Fireball Burner": 8,
+      "Motor": 3,
+      "ARC Circuitry": 10,
+      "Bombardier Cell": 6,
+      "Sensors": 20,
+      "Steel Spring": 15,
+      "Humidifier": 5,
+      "Light Bulb": 5,
+      "Cooling Fan": 5,
+      "Magnetic Accelerator": 3,
+      "Exodus Modules": 1
+    };
+
+    const list = document.getElementById("itemList");
+
+    Object.entries(items).forEach(([name, required]) => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <div class="item-name">${name} <small>(need ${required})</small></div>
+        <div class="controls">
+          <button class="minus">−</button>
+          <div class="count">0</div>
+          <button class="plus">+</button>
+          <div class="checkmark" style="display:none;">✅</div>
+        </div>
+      `;
+      const countEl = div.querySelector(".count");
+      const plus = div.querySelector(".plus");
+      const minus = div.querySelector(".minus");
+      const check = div.querySelector(".checkmark");
+
+      let count = 0;
+      const update = () => {
+        countEl.textContent = count;
+        if (count >= required) {
+          countEl.style.display = "none";
+          plus.style.display = "none";
+          minus.style.display = "none";
+          check.style.display = "inline";
+        } else {
+          countEl.style.display = "";
+          plus.style.display = "";
+          minus.style.display = "";
+          check.style.display = "none";
+        }
+      };
+
+      plus.onclick = () => { count++; update(); };
+      minus.onclick = () => { if (count > 0) count--; update(); };
+
+      list.appendChild(div);
+    });
+  </script>
+</body>
+</html>
